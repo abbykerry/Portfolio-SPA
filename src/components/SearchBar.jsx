@@ -1,14 +1,39 @@
 function SearchBar({ searchTerm, onSearchChange }) {
-    return (
+  function handleChange(event) {
+    onSearchChange(event.target.value);
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === "Escape") {
+      onSearchChange("");
+    }
+  }
+
+  return (
+    <div className="search-wrapper">
+      <span className="search-icon" aria-hidden="true">
+        🔍
+      </span>
       <input
         type="text"
-        placeholder="Search Projects"
+        placeholder="Search projects by title or description"
         value={searchTerm}
-        onChange={(e) => onSearchChange(e.target.value)}
+        onChange={handleChange}
+        onKeyDown={handleKeyDown}
         className="search-input"
       />
-    );
-  }
-  
-  export default SearchBar;
-  
+      {searchTerm && (
+        <button
+          type="button"
+          className="search-clear"
+          onClick={() => onSearchChange("")}
+          aria-label="Clear search"
+        >
+          ✕
+        </button>
+      )}
+    </div>
+  );
+}
+
+export default SearchBar;

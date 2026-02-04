@@ -1,8 +1,13 @@
 import ProjectCard from "./ProjectCard";
 
-function ProjectList({ projects }) {
+function ProjectList({ projects, onRemoveProject }) {
   if (projects.length === 0) {
-    return <p>No projects found.</p>;
+    return (
+      <div className="empty-state">
+        <h2>No projects yet</h2>
+        <p>Add a new project using the form above to get started.</p>
+      </div>
+    );
   }
 
   return (
@@ -12,6 +17,7 @@ function ProjectList({ projects }) {
           key={project.id}
           title={project.title}
           description={project.description}
+          onRemove={() => onRemoveProject?.(project.id)}
         />
       ))}
     </div>

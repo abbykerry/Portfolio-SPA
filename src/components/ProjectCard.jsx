@@ -1,14 +1,29 @@
-function ProjectCard({ title, description }) {
-    return (
-      <div className="project-card">
-        <div className="project-image">✕</div>
-        <div>
-          <h3>{title}</h3>
-          <p>{description}</p>
+function ProjectCard({ title, description, onRemove }) {
+  return (
+    <article className="project-card">
+      <div className="project-media">
+        <div className="project-avatar">
+          {title.charAt(0).toUpperCase()}
         </div>
       </div>
-    );
-  }
-  
-  export default ProjectCard;
-  
+      <div className="project-content">
+        <header className="project-header">
+          <h3>{title}</h3>
+          {onRemove && (
+            <button
+              type="button"
+              className="project-remove"
+              aria-label={`Remove ${title}`}
+              onClick={onRemove}
+            >
+              ✕
+            </button>
+          )}
+        </header>
+        <p>{description}</p>
+      </div>
+    </article>
+  );
+}
+
+export default ProjectCard;
